@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { io } from "socket.io-client";
 import { api } from "../api/axios";
-import { SOCKET_URL as SOCKET_BASE_URL } from "../config";
+import { SOCKET_URL as SOCKET_BASE_URL, USE_SOCKET } from "../config";
 
 const SOCKET_URL = SOCKET_BASE_URL;
 
@@ -100,7 +100,7 @@ export default function CustomerSessionWatcher() {
       }
     };
 
-    const socket = io(SOCKET_URL);
+    const socket = USE_SOCKET ? io(SOCKET_URL) : null;
 
     const handleTableAvailable = (event: TableSocketEvent) => {
       const token = localStorage.getItem(SESSION_TOKEN_KEY);
@@ -136,7 +136,7 @@ export default function CustomerSessionWatcher() {
       redirectToScan();
     };
 
-    socket.on("table:available", handleTableAvailable);
+    socket?.on("table:available", handleTableAvailable);
 
     void checkCurrentSession();
 
@@ -147,8 +147,8 @@ export default function CustomerSessionWatcher() {
     return () => {
       mounted = false;
       window.clearInterval(interval);
-      socket.off("table:available", handleTableAvailable);
-      socket.disconnect();
+      socket?.off("table:available", handleTableAvailable);
+      socket?.disconnect();
     };
   }, [navigate]);
 

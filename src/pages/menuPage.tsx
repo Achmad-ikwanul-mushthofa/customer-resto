@@ -17,7 +17,7 @@ import {
 import { getCustomerMenus, type MenuItem } from "../api/menuApi";
 import { useCart } from "../context/CartContext";
 import { useNavigate } from "react-router-dom";
-import { SOCKET_URL as SOCKET_BASE_URL } from "../config";
+import { SOCKET_URL as SOCKET_BASE_URL, USE_SOCKET } from "../config";
 
 type Category = "SEMUA" | "MAKANAN" | "MINUMAN" | "SNACK" | "DESSERT" | "PAKET";
 
@@ -208,19 +208,25 @@ export default function MenuPage() {
     void fetchMenus();
 
     // Buat koneksi ke Socket.IO backend.
-    const socket = io(SOCKET_URL);
+    const socket = USE_SOCKET ? io(SOCKET_URL) : null;
 
     // Jika admin mengubah menu, ambil data terbaru.
     const handleMenuChanged = () => {
       void fetchMenus();
     };
 
-    socket.on("menu:changed", handleMenuChanged);
+    socket?.on("menu:changed", handleMenuChanged);
+
+    // Tanpa Socket.IO (deploy di Vercel), menu diambil ulang secara berkala.
+    const interval = USE_SOCKET
+      ? undefined
+      : window.setInterval(handleMenuChanged, 10000);
 
     // Bersihkan listener dan koneksi saat komponen dilepas.
     return () => {
-      socket.off("menu:changed", handleMenuChanged);
-      socket.disconnect();
+      window.clearInterval(interval);
+      socket?.off("menu:changed", handleMenuChanged);
+      socket?.disconnect();
     };
   }, [fetchMenus]);
 

@@ -13,3 +13,7 @@ export const API_BASE_URL = stripSlash(
 export const SOCKET_URL = stripSlash(
   import.meta.env.VITE_SOCKET_URL || API_BASE_URL,
 );
+
+// Socket.IO hanya jalan kalau backend berjalan sebagai server biasa (lokal).
+// Di Vercel isi VITE_USE_SOCKET=false, halaman lalu memakai refresh berkala.
+export const USE_SOCKET = import.meta.env.VITE_USE_SOCKET !== "false";
