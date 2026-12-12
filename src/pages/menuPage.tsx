@@ -17,10 +17,11 @@ import {
 import { getCustomerMenus, type MenuItem } from "../api/menuApi";
 import { useCart } from "../context/CartContext";
 import { useNavigate } from "react-router-dom";
+import { SOCKET_URL as SOCKET_BASE_URL } from "../config";
 
 type Category = "SEMUA" | "MAKANAN" | "MINUMAN" | "SNACK" | "DESSERT" | "PAKET";
 
-const SOCKET_URL = import.meta.env.VITE_SOCKET_URL || "http://localhost:3000";
+const SOCKET_URL = SOCKET_BASE_URL;
 
 const formatRupiah = (value: number) =>
   `Rp ${Number(value || 0).toLocaleString("id-ID")}`;

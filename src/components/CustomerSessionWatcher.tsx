@@ -2,8 +2,9 @@ import { useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { io } from "socket.io-client";
 import { api } from "../api/axios";
+import { SOCKET_URL as SOCKET_BASE_URL } from "../config";
 
-const SOCKET_URL = import.meta.env.VITE_SOCKET_URL || "http://localhost:3000";
+const SOCKET_URL = SOCKET_BASE_URL;
 
 const SESSION_TOKEN_KEY = "customerSessionToken";
 const TABLE_NUMBER_KEY = "customerTableNumber";
